@@ -5,11 +5,16 @@
 
 samples:
   insect_example_assembly_01 :
-    reads: ladybug_long_reads.bam
-    busco_lineage: insecta_odb10
+    reads: test_data/F11023.bam
+    busco_lineage: fabales_odb10
 
 # FULL path to your output dir (mandatory)
 output_dir_pdw: /home/lpiat/work/GenomAsm4pg/
+
+# You can choose between singularity or apptainer by commenting the one you don't want to use
+# Make sure to set the correct version of singularity or apptainer before using
+singularity_version: "3.6.3"
+apptainer_version: "1.1.5"
 
 # ----
 

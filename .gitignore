@@ -26,4 +26,8 @@ dag.dot
 slurm_logs
 .quast
 !**hifiasm_dockerfile
-!asm4pg
+!asm4pg4
+.idea/
+# pixi environments
+.pixi
+*.egg-info

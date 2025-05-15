@@ -25,27 +25,24 @@ if [ $# -ne 1 ] || [ "$1" == "help" ]; then
 fi
 echo "Welcome to Asm4pg! Make sure .config/masterconfig.yaml is correctly edited for this run."
 
-#######################
-# Update line 44 and 45
-#######################
 echo '🔹 Asm4pg -> Activating execution environment'
-case "${SLURM_SUBMIT_HOST:-$(hostname)}" in
-    **geno**)
-        module purge
-        module load containers/Apptainer/1.2.5     
-        source activate wf_env                     
-        ;;
-    **bb8**)
-        conda activate wf_env 
-        ;;
-    *)
-        echo '🔹 Asm4pg -> Unkown host, dont forget to modify line 44 and 45 with the right modules and environement'
-        module purge
-        module load containers/Apptainer/1.2.5 
-        source activate wf_env 
+module purge
 
-        ;;
-esac
+# Load configuration values
+singularity_version=$(grep 'singularity_version:' .config/masterconfig.yaml | awk '{print $2}' | tr -d '"')
+apptainer_version=$(grep 'apptainer_version:' .config/masterconfig.yaml | awk '{print $2}' | tr -d '"')
+
+# Load the appropriate module
+if [ -n "$singularity_version" ]; then
+    echo "🔹 Asm4pg -> Loading Singularity version $singularity_version"
+    module load singularity/$singularity_version
+elif [ -n "$apptainer_version" ]; then
+    echo "🔹 Asm4pg -> Loading Apptainer version $apptainer_version"
+    module load containers/Apptainer/$apptainer_version
+else
+    echo "❌ Asm4pg -> Error: Neither Singularity nor Apptainer version is specified in .config/masterconfig.yaml"
+    exit 1
+fi
 
 run_snakemake() {
     local option="$1"
@@ -82,7 +79,7 @@ run_snakemake() {
             fi
             ;;
         run)
-            snakemake --workflow-profile ./.config/snakemake/profiles/slurm --rerun-incomplete
+            snakemake --workflow-profile ./.config/snakemake/profiles/slurm --rerun-incomplete --use-singularity --executor slurm
             ;;
         local-run)
             SNG_BIND=$(pwd)
