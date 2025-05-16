@@ -59,18 +59,6 @@ cat(readLines(snakemake@input[["genometools_hap2"]]), sep = '\n')
 |-------|-------|
 | ![](`r snakemake@input[["kplot_hap1"]]`) | ![](`r snakemake@input[["kplot_hap2"]]`) |
 
-### K-mer completeness and error rate
-Completeness
-
-```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["merqury_stats"]]), sep = '\n')
-```
-
-Error rate 
-```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["merqury_qv"]]), sep = '\n')
-```
-
 ### BUSCO score
 #### Hap 1
 ```{r comment='', echo=FALSE}
