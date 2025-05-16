@@ -1,7 +1,7 @@
 ---
 title: "Assembly Report"
 author:
-    -
+    - Raphaël Ribes
 date: "`r format(Sys.time(), '%d %B, %Y')`"
 params:
    rmd: "report.Rmd"
@@ -44,58 +44,29 @@ cat(readLines(snakemake@input[["genometools_on_raw_data"]]), sep = '\n')
 
 ## QC on final assembly
 ### Assembly statistics
-#### Hap 1
 ```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["genometools_hap1"]]), sep = '\n')
-```
-
-#### Hap 2
-```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["genometools_hap2"]]), sep = '\n')
+cat(readLines(snakemake@input[["genometools_hap"]]), sep = '\n')
 ```
 
 ### K-mer profiles
-| Hap 1 | Hap 2 |
-|-------|-------|
-| ![](`r snakemake@input[["kplot_hap1"]]`) | ![](`r snakemake@input[["kplot_hap2"]]`) |
+![](`r snakemake@input[["kplot_hap"]]`)
 
 ### BUSCO score
-#### Hap 1
 ```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["busco_hap1"]]), sep = '\n')
+cat(readLines(snakemake@input[["busco_hap"]]), sep = '\n')
 ```
-#### Hap 2
-```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["busco_hap2"]]), sep = '\n')
-```
-
 ### Telomeres
 Telomeres present in assembly
-#### Hap 1
 ```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["telomeres_hap1"]]), sep = '\n')
-```
-#### Hap 2
-```{r comment='', echo=FALSE}
-cat(readLines(snakemake@input[["telomeres_hap2"]]), sep = '\n')
+cat(readLines(snakemake@input[["telomeres_hap"]]), sep = '\n')
 ```
 
 ### Transposable element analysis
-#### Hap 1
 LTR recap
 ```{r comment='', echo=FALSE}
-cat(head(readLines(snakemake@input[["LRT_recap_hap1"]]), 50), sep = '\n')
+cat(head(readLines(snakemake@input[["LRT_recap_hap"]]), 50), sep = '\n')
 ```
 LAI
 ```{r comment='', echo=FALSE}
-cat(head(readLines(snakemake@input[["LAI_hap1"]]), 2), sep = '\n')
-```
-#### Hap 2
-LTR recap
-```{r comment='', echo=FALSE}
-cat(head(readLines(snakemake@input[["LRT_recap_hap2"]]), 50), sep = '\n')
-```
-LAI
-```{r comment='', echo=FALSE}
-cat(head(readLines(snakemake@input[["LAI_hap2"]]), 2), sep = '\n')
+cat(head(readLines(snakemake@input[["LAI_hap"]]), 2), sep = '\n')
 ```
