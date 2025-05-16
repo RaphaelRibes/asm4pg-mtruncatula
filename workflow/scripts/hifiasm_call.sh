@@ -69,7 +69,7 @@ run_hifiasm() {
     case "$MODE" in
         default)
             hifiasm -l"$PURGE_FORCE" -o "$PREFIX" -t "$THREADS" --primary --n-hap 1 "$INPUT"
-            cp "${PREFIX}.p_ctg.gfa" "$OUT"
+            mv "${PREFIX}.bp.p_ctg.gfa" "$OUT"
             cleanup_files
             ;;
         
