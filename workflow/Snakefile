@@ -317,59 +317,6 @@ rule kat:
         kat plot spectra-cn -x 200 -o {params.out_dir}.katplot.png {params.out_dir}-main.mx >> {log} 2>&1 
         """
 
-# Creates a k-mer database from the input reads 
-rule meryl:
-    input:
-        rules.input_conversion.output
-    output:
-        db=temp(directory(os.path.join(output_dir,"{sample}_results","04_assembly_qc","meryl","{sample}_reads-db.meryl"))),
-        output_dir=temp(directory(os.path.join(output_dir,"{sample}_results","04_assembly_qc","meryl")))
-    params:
-        km_size=get_kmer_size
-    threads: 20
-    benchmark:
-        os.path.join(output_dir,"{sample}_results","benchmark","meryl_benchmark.txt")
-    log:
-        os.path.join(output_dir,"{sample}_results","logs","meryl.log")
-    resources:
-        mem_mb=60000,
-    container:
-        f"{container_registry}/merqury1.3"
-    shell:
-        "meryl k={params.km_size} threads={threads} count {input} output {output.db} > {log} 2>&1"
-
-# Calculates metrics like QV and completeness, providing a quantitative assessment of the genome assembly.
-rule merqury:
-    input:
-        km_database=rules.meryl.output,
-        hap=os.path.join(output_dir,"{sample}_results","02_final_assembly","hap","{sample}_final_hap.fasta.gz"),
-    output:
-        qv=os.path.join(output_dir,"{sample}_results","04_assembly_qc","merqury","{sample}_merqury.qv"),
-        stats=os.path.join(output_dir,"{sample}_results","04_assembly_qc","merqury","{sample}_merqury.completeness.stats")
-    params:
-        prefix="{sample}_merqury",
-        out_dir=os.path.join(output_dir,"{sample}_results","04_assembly_qc","merqury")
-    threads: 20
-    benchmark:
-        os.path.join(output_dir,"{sample}_results","benchmark","merqury_benchmark.txt")
-    log:
-        os.path.join(output_dir,"{sample}_results","logs","merqury.log")
-    resources:
-        mem_mb=60000,
-    container:
-        f"{container_registry}/merqury1.3"
-    shell:
-        """
-        # Create temporary copies of haplotypes
-        cp {input.hap} {params.out_dir}/tmp_hap.fasta.gz > {log} 2>&1 
-
-        # Run Merqury
-        cd {params.out_dir} >> {log} 2>&1 
-        export MERQURY=/usr/local/share/merqury 
-        merqury.sh {input.km_database} {params.out_dir}/tmp_hap.fasta.gz >> {log} 2>&1 
-        rm tmp_hap.fasta.gz >> {log} 2>&1 
-        """
-
 # Identifies LTR retrotransposons
 rule LTR_finder:
     input:
@@ -502,9 +449,6 @@ rule generate_report:
         LAI_hap=os.path.join(output_dir,"{sample}_results","04_assembly_qc","hap","LTR","{sample}_hap.out.LAI"),
 
         LRT_recap_hap=os.path.join(output_dir,"{sample}_results","04_assembly_qc","hap","LTR","recap_{sample}_hap.tbl"),
-
-        merqury_stats=os.path.join(output_dir,"{sample}_results","04_assembly_qc","merqury","{sample}_merqury.completeness.stats"),
-        merqury_qv=os.path.join(output_dir,"{sample}_results","04_assembly_qc","merqury","{sample}_merqury.qv")
     output:
         os.path.join(output_dir,"{sample}_results","{sample}_assembly_report.html")
     params:
