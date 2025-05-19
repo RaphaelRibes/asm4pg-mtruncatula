@@ -1,3 +1,7 @@
+# BEFORE READING
+This repository has been made for the Agrodiv project.
+This pipeline works only in HiFi mode, **IT WAS NOT TESTED FOR Hi-C OR Trio MODE**.
+
 # [Asm4pg](https://forgemia.inra.fr/asm4pg/GenomAsm4pg)  
 
 **Asm4pg** is an **automatic and reproducible genome assembly workflow** designed for **pangenomic applications** using **PacBio HiFi data**.  
