@@ -1,12 +1,35 @@
-executor: slurm
 jobs: 10
 use-singularity: true
-singularity-args: "--bind $(pwd)"
 keep-going: True
+rerun-incomplete: True
+printshellcmds: True
 
 default-resources:
-  #slurm_account: add if needed on your hpc
-  runtime: 4800
-  time: 80:00:00
-  mem_mb: 25000
-  threads: 1
+  - slurm_partition=agap_bigmem
+  - slurm_extra="-o logs/{rule}.{wildcards}.%j.out -e logs/{rule}.{wildcards}.%j.err"
+
+set-resources:
+  - LTR_finder:mem_mb=4096
+  - LTR_retriever:mem_mb=16384
+  - busco_hap1:mem_mb=40960
+  - busco_hap2:mem_mb=40960
+  - find_telomeres:mem_mb=2048
+  - genomescope:mem_mb=512
+  - genometools_on_assembly:mem_mb=16384
+  - genometools_on_raw_data:mem_mb=16384
+  - haplotigs_handling:mem_mb=16384
+  - hifiasm:mem_mb=98304
+  - jellyfish:mem_mb=30720
+  - kat:mem_mb=20480
+  - merqury:mem_mb=6144
+  - meryl:mem_mb=16384
+  - pigz_gfa_to_fasta:mem_mb=512
+  - quast:mem_mb=204800
+  - scafolding:mem_mb=16384
+  - unpigz_to_fasta:mem_mb=512
+
+  - LTR_finder:slurm_partition=agap_long
+  - genomescope:slurm_partition=agap_long
+  - merqury:slurm_partition=agap_long
+  - pigz_gfa_to_fasta:slurm_partition=agap_long
+  - unpigz_to_fasta:slurm_partition=agap_long
