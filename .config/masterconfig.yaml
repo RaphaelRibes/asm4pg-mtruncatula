@@ -3,25 +3,19 @@
 # Add the assembly runs you want to do under samples. 
 # Here is an example of mininmal configuration. Refer to the documentation for all options
 
+---
 samples:
-  insect_example_assembly_01 :
-    reads: test_data/F11023.bam
+  F34065:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F34065/F34065.bam
     busco_lineage: fabales_odb10
-
-# FULL path to your output dir (mandatory)
-output_dir_pdw: /home/lpiat/work/GenomAsm4pg/
+    run_ragtag: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
 
 # You can choose between singularity or apptainer by commenting the one you don't want to use
 # Make sure to set the correct version of singularity or apptainer before using
-singularity_version: "3.6.3"
+singularity_version: "3.5"
 apptainer_version: "1.1.5"
-
-# ----
-
-# Container to pull the images from
-container_registry: "docker://registry.forgemia.inra.fr/asm4pg/genomasm4pg"
-# You can modify the output path if you need to
-output_dir: "results/"
 
 # ----
 

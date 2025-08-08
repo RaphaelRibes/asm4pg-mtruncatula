@@ -13,8 +13,7 @@ INPUT=$4
 RUN_1=$5
 RUN_2=$6
 PREFIX=$7
-OUT1=$8
-OUT2=$9
+OUT=$8
 
 echo "Asm4pg -> Given hifiasm parameters:"
 echo "  MODE: $MODE"
@@ -42,29 +41,24 @@ run_fastp() {
 
 convert_gfa_to_fasta() {
     echo "🔹 Asm4pg -> Converting GFA to FASTA..."
-    for hap in hap1 hap2; do
-        awk '$1 == "S" {print ">" $2 "\n" $3}' "${PREFIX}.${hap}.p_ctg.gfa" > "${PREFIX}.${hap}.p_ctg.fasta"
-        samtools faidx "${PREFIX}.${hap}.p_ctg.fasta"
-    done
+    awk '$1 == "S" {print ">" $2 "\n" $3}' "${PREFIX}.p_ctg.gfa" > "${PREFIX}.p_ctg.fasta"
+    samtools faidx "${PREFIX}.p_ctg.fasta"
 }
 
 align_hic_reads() {
     echo "🔹 Asm4pg -> Indexing FASTA file with BWA..."
-    bwa index "${PREFIX}.hap1.p_ctg.fasta"
-    bwa index "${PREFIX}.hap2.p_ctg.fasta"
+    bwa index "${PREFIX}.p_ctg.fasta"
 
     echo "🔹 Asm4pg -> Aligning Hi-C reads to contigs..."
-    for hap in hap1 hap2; do
-        bwa mem -5SP -t "$THREADS" "${PREFIX}.${hap}.p_ctg.fasta" "$RUN_1" "$RUN_2" | \
-            samtools view -Sb - | samtools sort -@ "$THREADS" -o "${PREFIX}_${hap}_hic_aligned.bam"
-        samtools index "${PREFIX}_${hap}_hic_aligned.bam"
-    done
+    bwa mem -5SP -t "$THREADS" "${PREFIX}.p_ctg.fasta" "$RUN_1" "$RUN_2" | \
+        samtools view -Sb - | samtools sort -@ "$THREADS" -o "${PREFIX}_hic_aligned.bam"
+    samtools index "${PREFIX}_hic_aligned.bam"
 }
 
 run_yahs_scaffolding() {
     echo "🔹 Asm4pg -> Running YAHS for scaffolding..."
     for hap in hap1 hap2; do
-        yahs "${PREFIX}.${hap}.p_ctg.fasta" "${PREFIX}_${hap}_hic_aligned.bam" -o "${PREFIX}_${hap}"
+        yahs "${PREFIX}.p_ctg.fasta" "${PREFIX}_${hap}_hic_aligned.bam" -o "${PREFIX}_${hap}"
         rm "${PREFIX}_${hap}_hic_aligned.bam"
     done
     echo "✅ Asm4pg -> YAHS scaffolding completed."
@@ -74,22 +68,19 @@ run_hifiasm() {
     echo "🔹 Asm4pg -> Running hifiasm..."
     case "$MODE" in
         default)
-            hifiasm -l"$PURGE_FORCE" -o "$PREFIX" -t "$THREADS" "$INPUT"
-            mv "${PREFIX}.bp.hap1.p_ctg.gfa" "$OUT1"
-            mv "${PREFIX}.bp.hap2.p_ctg.gfa" "$OUT2"
+            hifiasm -l"$PURGE_FORCE" -o "$PREFIX" -t "$THREADS" --primary --n-hap 1 "$INPUT"
+            mv "${PREFIX}.p_ctg.gfa" "$OUT"
             cleanup_files
             ;;
         
         hi-c)
             [[ "$RUN_1" == *.fastq.gz && "$RUN_2" == *.fastq.gz ]] && run_fastp
-            hifiasm -l"$PURGE_FORCE" -o "$PREFIX" -t "$THREADS" --h1 "$RUN_1" --h2 "$RUN_2" "$INPUT"
-            mv "${PREFIX}.hic.hap1.p_ctg.gfa" "${PREFIX}.hap1.p_ctg.gfa"
-            mv "${PREFIX}.hic.hap2.p_ctg.gfa" "${PREFIX}.hap2.p_ctg.gfa"
+            hifiasm -l"$PURGE_FORCE" -o "$PREFIX" -t "$THREADS" --h1 "$RUN_1" --h2 "$RUN_2" --primary --n-hap 1 "$INPUT"
+            mv "${PREFIX}.hic.p_ctg.gfa" "${PREFIX}.hap1.p_ctg.gfa"
             convert_gfa_to_fasta
             align_hic_reads
             run_yahs_scaffolding
-            mv "${PREFIX}.hap1.p_ctg.gfa" "$OUT1"
-            mv "${PREFIX}.hap2.p_ctg.gfa" "$OUT2"
+            mv "${PREFIX}.hap1.p_ctg.gfa" "$OUT"
             cleanup_files
             ;;
         
@@ -99,12 +90,10 @@ run_hifiasm() {
             yak count -k31 -b37 -t16 -o "${PREFIX}_parent2.yak" "$RUN_2"
 
             echo "🔹 Asm4pg -> Running hifiasm in trio mode..."
-            hifiasm -o "$PREFIX" -t "$THREADS" -1 "${PREFIX}_parent1.yak" -2 "${PREFIX}_parent2.yak" "$INPUT"
+            hifiasm -o "$PREFIX" -t "$THREADS" -1 "${PREFIX}_parent1.yak" -2 "${PREFIX}_parent2.yak" --primary --n-hap 1 "$INPUT"
 
-            mv "${PREFIX}.dip.hap1.p_ctg.gfa" "${PREFIX}.bp.hap1.p_ctg.gfa"
-            mv "${PREFIX}.dip.hap2.p_ctg.gfa" "${PREFIX}.bp.hap2.p_ctg.gfa"
-            mv "${PREFIX}.bp.hap1.p_ctg.gfa" "$OUT1"
-            mv "${PREFIX}.bp.hap2.p_ctg.gfa" "$OUT2"
+            mv "${PREFIX}.dip.p_ctg.gfa" "${PREFIX}.bp.p_ctg.gfa"
+            mv "${PREFIX}.bp.p_ctg.gfa" "$OUT"
             cleanup_files
             ;;
         

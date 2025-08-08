@@ -1,0 +1,85 @@
+# Config file
+
+# Add the assembly runs you want to do under samples. 
+# Here is an example of mininmal configuration. Refer to the documentation for all options
+
+---
+samples:
+  F11018:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F11018.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F20089:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F20089.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  ESP099:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/ESP099.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F34065:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F34065.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F20043:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F20043.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F66014:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/Salses.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F11023:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F11023.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+  F66027:
+    reads: /storage/replicated/cirad/projects/GE2POP/2024_AGRODIV/01_raw_data/02_REVIO_8Genotypes/F66027.bam
+    busco_lineage: fabales_odb10
+    run_ragtag: true
+    run_quast: true
+    assembly_purge_force: 0
+    reference_genome: /storage/replicated/cirad/projects/GE2POP/REFERENCES/MEDICAGO/truncat/genomeA17v5/MtrunA17r5.0-20161119-ANR.genome.fasta
+
+# You can choose between singularity or apptainer by commenting the one you don't want to use
+# Make sure to set the correct version of singularity or apptainer before using
+singularity_version: "3.5"
+apptainer_version: "1.1.5"
+
+# ----
+
+# List of parameters :
+#   fasta_gz: Your reads (mandatory)
+#   mode: [default, hi-c, trio] (default: default)
+#   r1: The run1/parent1 read file
+#   r2: The run2/parent2 read file
+#   run_purge_dups: [True, False] (default: False)
+#   run_ragtag: [True, False] (default: False)
+#   reference_genome: Assembled fasta.gz genome
+#   busco_lineage: (default: eukaryota_odb10)
+#   run_quast: [True, False] (default: False)
+
+# Advanced parameters (we advise keeping default vaules)
+#   assembly_purge_force: [1-3] (default: 3)
+#   kmer_size: (default: 21)

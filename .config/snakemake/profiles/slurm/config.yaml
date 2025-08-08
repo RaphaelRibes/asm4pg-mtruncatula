@@ -1,12 +1,9 @@
-executor: slurm
 jobs: 10
 use-singularity: true
-singularity-args: "--bind $(pwd)"
 keep-going: True
+rerun-incomplete: True
+printshellcmds: True
 
 default-resources:
-  #slurm_account: add if needed on your hpc
-  runtime: 4800
-  time: 80:00:00
-  mem_mb: 25000
-  threads: 1
+  - slurm_partition=agap_bigmem
+  - slurm_extra="-o logs/{rule}.{wildcards}.%j.out -e logs/{rule}.{wildcards}.%j.err"
