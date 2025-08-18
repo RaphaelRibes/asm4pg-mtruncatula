@@ -1,6 +1,8 @@
 # BEFORE READING
 This repository has been made for the Agrodiv project.
 This pipeline works only in HiFi mode, **IT WAS NOT TESTED FOR Hi-C OR Trio MODE**.
+It has been imported from the [INRAE forge](https://forge.inrae.fr/raphael.ribes/asm4pg-mtruncatula.git) to have a clean group project.
+If you want to check the version after the 18/08/2025, check on the [INRAE forge](https://forge.inrae.fr/raphael.ribes/asm4pg-mtruncatula.git).
 
 # [Asm4pg](https://forgemia.inra.fr/asm4pg/GenomAsm4pg)  
 
